@@ -17,90 +17,52 @@
 }
 *{box-sizing:border-box}
 body{
- margin:0;
- background:var(--bg);
- color:white;
+ margin:0;background:var(--bg);color:white;
  font-family:Arial,sans-serif;
 }
 header{
- padding:16px;
- background:#151515;
- border-bottom:1px solid #333;
- color:var(--gold);
- font-weight:bold;
- display:flex;
- justify-content:space-between;
- align-items:center;
+ padding:16px;background:#151515;
+ border-bottom:1px solid #333;color:var(--gold);
+ font-weight:bold;display:flex;
+ justify-content:space-between;align-items:center;
 }
-main{
- max-width:950px;
- margin:20px auto;
- padding:12px;
-}
+main{max-width:950px;margin:20px auto;padding:12px}
 .panel{
- background:var(--card);
- padding:18px;
- border-radius:10px;
- margin-bottom:18px;
+ background:var(--card);padding:18px;
+ border-radius:10px;margin-bottom:18px;
 }
 h2,h3{color:var(--gold)}
 input,textarea,select{
- width:100%;
- padding:13px;
- margin:7px 0 13px;
- background:#242424;
- color:white;
- border:1px solid #444;
- border-radius:7px;
+ width:100%;padding:13px;margin:7px 0 13px;
+ background:#242424;color:white;
+ border:1px solid #444;border-radius:7px;
  font-size:16px;
 }
 textarea{min-height:85px}
 label{
- display:block;
- font-size:14px;
- color:#ddd;
- margin-top:5px;
+ display:block;font-size:14px;color:#ddd;margin-top:5px;
 }
 button{
- background:var(--gold);
- color:#111;
- border:0;
- padding:13px 16px;
- border-radius:6px;
- font-weight:bold;
- cursor:pointer;
- margin:4px;
+ background:var(--gold);color:#111;border:0;
+ padding:13px 16px;border-radius:6px;
+ font-weight:bold;cursor:pointer;margin:4px;
  font-size:15px;
 }
-button:disabled{
- opacity:.5;
- cursor:not-allowed;
-}
+button:disabled{opacity:.5;cursor:not-allowed}
 .secondary{background:#333;color:white}
 .danger{background:var(--danger);color:white}
 .hidden{display:none!important}
 .item,.entry{
- padding:14px;
- background:#242424;
- margin:10px 0;
- border-radius:7px;
+ padding:14px;background:#242424;
+ margin:10px 0;border-radius:7px;
 }
 .entry h3{margin-top:0}
 #status,#loginStatus{
- padding:12px;
- color:var(--gold);
- overflow-wrap:anywhere;
+ padding:12px;color:var(--gold);overflow-wrap:anywhere;
 }
 #status:empty,#loginStatus:empty{display:none}
-hr{
- border:0;
- border-top:1px solid #444;
- margin:22px 0;
-}
-.small{
- color:#aaa;
- font-size:13px;
-}
+hr{border:0;border-top:1px solid #444;margin:22px 0}
+.small{color:#aaa;font-size:13px}
 @media(max-width:600px){
  main{padding:10px}
  .panel{padding:14px}
@@ -110,7 +72,6 @@ hr{
 </head>
 
 <body>
-
 <header>
  <span>REBAFLM — ADMIN</span>
  <button class="secondary" id="logoutBtn"
@@ -138,21 +99,17 @@ hr{
 
  <div class="panel">
   <h2>Dashboard</h2>
-
   <button onclick="showTab('movies')">Add Movies</button>
   <button onclick="showTab('series')">Add Series</button>
   <button onclick="showTab('seasons')">Seasons & Episodes</button>
   <button onclick="showTab('manage')">Manage Content</button>
-
   <div id="status"></div>
  </div>
 
  <!-- MOVIES -->
  <div class="panel hidden" id="moviesTab">
   <h2>Add Multiple Movies</h2>
-
   <div id="movieEntries"></div>
-
   <button onclick="addMovieEntry()">+ Add Another Movie</button>
   <button id="saveMoviesButton" onclick="saveMovies()">SAVE ALL MOVIES</button>
  </div>
@@ -160,16 +117,13 @@ hr{
  <!-- SERIES -->
  <div class="panel hidden" id="seriesTab">
   <h2>Add Multiple Series</h2>
-
   <div id="seriesEntries"></div>
-
   <button onclick="addSeriesEntry()">+ Add Another Series</button>
   <button id="saveSeriesButton" onclick="saveSeries()">SAVE ALL SERIES</button>
  </div>
 
  <!-- SEASONS AND EPISODES -->
  <div class="panel hidden" id="seasonsTab">
-
   <h2>Add Multiple Seasons</h2>
 
   <label>Select Series</label>
@@ -178,24 +132,20 @@ hr{
   </select>
 
   <div id="seasonEntries"></div>
-
   <button onclick="addSeasonEntry()">+ Add Another Season</button>
   <button id="saveSeasonsButton" onclick="saveSeasons()">SAVE ALL SEASONS</button>
 
   <hr>
 
   <h2>Add Multiple Episodes</h2>
-
   <label>Select Season</label>
   <select id="episodeSeason">
    <option value="">Select a season</option>
   </select>
 
   <div id="episodeEntries"></div>
-
   <button onclick="addEpisodeEntry()">+ Add Another Episode</button>
   <button id="saveEpisodesButton" onclick="saveEpisodes()">SAVE ALL EPISODES</button>
-
  </div>
 
  <!-- MANAGE -->
@@ -212,25 +162,21 @@ hr{
 "use strict";
 
 /* SUPABASE CONNECTION */
-const SUPABASE_URL="https://xplntbsngafgcercowsp.supabase.co";
+const SUPABASE_URL = "https://xplntbsngafgcercowsp.supabase.co";
+const SUPABASE_KEY = "sb_publishable_GZyb3rumXDyVQhy1dflV-A_-IOklH4E";
 
-const SUPABASE_KEY="sb_publishable_GZyb3rumXDyVQhy1dflV-A_-IOklH4E";
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const db=supabase.createClient(
- SUPABASE_URL,
- SUPABASE_KEY
-);
-
-/* STATUS MESSAGE */
+/* MESSAGES */
 function message(text){
- document.getElementById("status").textContent=text;
+ document.getElementById("status").textContent = text;
 }
 
 function loginMessage(text){
- document.getElementById("loginStatus").textContent=text;
+ document.getElementById("loginStatus").textContent = text;
 }
 
-/* SAFE HTML */
+/* ESCAPE HTML */
 function escapeHtml(value){
  return String(value ?? "").replace(/[&<>"']/g,function(char){
   return {
@@ -245,23 +191,26 @@ function escapeHtml(value){
 
 /* BUTTON LOADING */
 function buttonLoading(id,loading,text){
- const button=document.getElementById(id);
- if(!button)return;
+ const button = document.getElementById(id);
+ if(!button) return;
 
- button.disabled=loading;
+ button.disabled = loading;
 
  if(loading){
-  button.dataset.originalText=button.textContent;
-  button.textContent="PLEASE WAIT...";
+  if(!button.dataset.originalText){
+   button.dataset.originalText = button.textContent;
+  }
+  button.textContent = "PLEASE WAIT...";
  }else{
-  button.textContent=text || button.dataset.originalText || "SAVE";
+  button.textContent = text || button.dataset.originalText || "SAVE";
+  button.dataset.originalText = "";
  }
 }
 
 /* LOGIN */
 async function login(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
 
  if(!email || !password){
   loginMessage("Enter your email and password.");
@@ -269,21 +218,20 @@ async function login(){
  }
 
  buttonLoading("loginButton",true);
-
  loginMessage("Signing in...");
 
  try{
-  const {data,error}=await db.auth.signInWithPassword({
+  const {data,error} = await db.auth.signInWithPassword({
    email:email,
    password:password
   });
 
   if(error){
-   loginMessage("Login failed: "+error.message);
+   loginMessage("Login failed: " + error.message);
    return;
   }
 
-  const {data:admin,error:adminError}=await db
+  const {data:admin,error:adminError} = await db
    .from("admins")
    .select("user_id")
    .eq("user_id",data.user.id)
@@ -291,7 +239,7 @@ async function login(){
 
   if(adminError){
    await db.auth.signOut();
-   loginMessage("Admin check failed: "+adminError.message);
+   loginMessage("Admin check failed: " + adminError.message);
    return;
   }
 
@@ -305,7 +253,7 @@ async function login(){
   openDashboard();
 
  }catch(error){
-  loginMessage("Login error: "+error.message);
+  loginMessage("Login error: " + error.message);
  }finally{
   buttonLoading("loginButton",false,"LOGIN");
  }
@@ -315,8 +263,7 @@ async function login(){
 function openDashboard(){
  document.getElementById("loginPanel").classList.add("hidden");
  document.getElementById("dashboard").classList.remove("hidden");
- document.getElementById("logoutBtn").style.display="inline-block";
-
+ document.getElementById("logoutBtn").style.display = "inline-block";
  refreshData();
 }
 
@@ -330,18 +277,15 @@ async function logout(){
 function showTab(tab){
  ["movies","series","seasons","manage"].forEach(function(name){
   document.getElementById(name+"Tab")
-   .classList.toggle("hidden",name!==tab);
+   .classList.toggle("hidden",name !== tab);
  });
 }
 
 /* MOVIE AND SERIES FORM */
 function movieFields(type){
- const prefix=type+"-"+Date.now()+"-"+Math.random().toString(36).slice(2);
-
  return `
- <div class="entry" data-entry="${prefix}">
-
-  <h3>${type==="movie"?"Movie":"Series"}</h3>
+ <div class="entry">
+  <h3>${type === "movie" ? "Movie" : "Series"}</h3>
 
   <label>Title</label>
   <input data-f="title" placeholder="Title">
@@ -375,7 +319,6 @@ function movieFields(type){
 
   <button class="danger" type="button"
    onclick="this.closest('.entry').remove()">Remove</button>
-
  </div>`;
 }
 
@@ -393,12 +336,11 @@ function addSeriesEntry(){
 
 /* READ MOVIE/SERIES DATA */
 function readMovieEntries(container,type){
-
  return [...document.querySelectorAll("#"+container+" .entry")]
   .map(function(element){
 
-   const value=function(key){
-    const field=element.querySelector('[data-f="'+key+'"]');
+   const value = function(key){
+    const field = element.querySelector('[data-f="'+key+'"]');
     return field ? field.value.trim() : "";
    };
 
@@ -412,15 +354,14 @@ function readMovieEntries(container,type){
     poster_url:value("poster"),
     trailer_url:value("trailer"),
     download_url:value("full"),
-    is_published:value("published")==="true"
+    is_published:value("published") === "true"
    };
   });
 }
 
 /* SAVE MOVIES AND SERIES */
 async function saveBatch(container,type){
-
- const records=readMovieEntries(container,type);
+ const records = readMovieEntries(container,type);
 
  if(!records.length){
   message("Add at least one item.");
@@ -432,39 +373,29 @@ async function saveBatch(container,type){
   return;
  }
 
- buttonLoading(
-  type==="movie"?"saveMoviesButton":"saveSeriesButton",
-  true
- );
-
- message("Saving "+records.length+" item(s)...");
+ const buttonId = type === "movie" ? "saveMoviesButton" : "saveSeriesButton";
+ buttonLoading(buttonId,true);
+ message("Saving " + records.length + " item(s)...");
 
  try{
-
-  const {data,error}=await db
+  const {data,error} = await db
    .from("movies")
    .insert(records)
    .select();
 
   if(error){
-   message("Save failed: "+error.message);
+   message("Save failed: " + error.message);
    return;
   }
 
-  document.getElementById(container).innerHTML="";
-
-  message("Successfully saved "+(data ? data.length : records.length)+" item(s).");
-
+  document.getElementById(container).innerHTML = "";
+  message("Successfully saved " + (data ? data.length : records.length) + " item(s).");
   await refreshData();
 
  }catch(error){
-  message("Save error: "+error.message);
+  message("Save error: " + error.message);
  }finally{
-  buttonLoading(
-   type==="movie"?"saveMoviesButton":"saveSeriesButton",
-   false,
-   type==="movie"?"SAVE ALL MOVIES":"SAVE ALL SERIES"
-  );
+  buttonLoading(buttonId,false,type === "movie" ? "SAVE ALL MOVIES" : "SAVE ALL SERIES");
  }
 }
 
@@ -478,11 +409,9 @@ async function saveSeries(){
 
 /* ADD SEASON FORM */
 function addSeasonEntry(){
-
  document.getElementById("seasonEntries")
   .insertAdjacentHTML("beforeend",`
   <div class="entry">
-
    <label>Season Number</label>
    <input data-f="number" type="number" min="1" value="1">
 
@@ -494,28 +423,26 @@ function addSeasonEntry(){
 
    <button class="danger" type="button"
     onclick="this.closest('.entry').remove()">Remove</button>
-
   </div>`);
 }
 
 /* SAVE SEASONS */
 async function saveSeasons(){
-
- const movie_id=document.getElementById("seasonMovie").value;
+ const movie_id = document.getElementById("seasonMovie").value;
 
  if(!movie_id){
   message("Select a series first.");
   return;
  }
 
- const entries=[...document.querySelectorAll("#seasonEntries .entry")];
+ const entries = [...document.querySelectorAll("#seasonEntries .entry")];
 
  if(!entries.length){
   message("Add at least one season.");
   return;
  }
 
- const rows=entries.map(function(element){
+ const rows = entries.map(function(element){
   return {
    movie_id:movie_id,
    season_number:Number(element.querySelector('[data-f="number"]').value),
@@ -525,36 +452,32 @@ async function saveSeasons(){
  });
 
  if(rows.some(function(row){
-  return !row.title || !row.season_number || row.season_number<1;
+  return !row.title || !row.season_number || row.season_number < 1;
  })){
   message("Enter a valid season number and title for every season.");
   return;
  }
 
  buttonLoading("saveSeasonsButton",true);
-
  message("Saving seasons...");
 
  try{
-
-  const {data,error}=await db
+  const {data,error} = await db
    .from("seasons")
    .insert(rows)
    .select();
 
   if(error){
-   message("Season error: "+error.message);
+   message("Season error: " + error.message);
    return;
   }
 
-  document.getElementById("seasonEntries").innerHTML="";
-
-  message("Successfully saved "+(data ? data.length : rows.length)+" season(s).");
-
+  document.getElementById("seasonEntries").innerHTML = "";
+  message("Successfully saved " + (data ? data.length : rows.length) + " season(s).");
   await loadSeasonOptions();
 
  }catch(error){
-  message("Season error: "+error.message);
+  message("Season error: " + error.message);
  }finally{
   buttonLoading("saveSeasonsButton",false,"SAVE ALL SEASONS");
  }
@@ -562,11 +485,9 @@ async function saveSeasons(){
 
 /* ADD EPISODE FORM */
 function addEpisodeEntry(){
-
  document.getElementById("episodeEntries")
   .insertAdjacentHTML("beforeend",`
   <div class="entry">
-
    <label>Episode Number</label>
    <input data-f="number" type="number" min="1" value="1">
 
@@ -581,28 +502,26 @@ function addEpisodeEntry(){
 
    <button class="danger" type="button"
     onclick="this.closest('.entry').remove()">Remove</button>
-
   </div>`);
 }
 
 /* SAVE EPISODES */
 async function saveEpisodes(){
-
- const season_id=document.getElementById("episodeSeason").value;
+ const season_id = document.getElementById("episodeSeason").value;
 
  if(!season_id){
   message("Select a season first.");
   return;
  }
 
- const entries=[...document.querySelectorAll("#episodeEntries .entry")];
+ const entries = [...document.querySelectorAll("#episodeEntries .entry")];
 
  if(!entries.length){
   message("Add at least one episode.");
   return;
  }
 
- const rows=entries.map(function(element){
+ const rows = entries.map(function(element){
   return {
    season_id:season_id,
    episode_number:Number(element.querySelector('[data-f="number"]').value),
@@ -613,34 +532,31 @@ async function saveEpisodes(){
  });
 
  if(rows.some(function(row){
-  return !row.title || !row.episode_number || row.episode_number<1;
+  return !row.title || !row.episode_number || row.episode_number < 1;
  })){
   message("Enter a valid episode number and title for every episode.");
   return;
  }
 
  buttonLoading("saveEpisodesButton",true);
-
  message("Saving episodes...");
 
  try{
-
-  const {data,error}=await db
+  const {data,error} = await db
    .from("episodes")
    .insert(rows)
    .select();
 
   if(error){
-   message("Episode error: "+error.message);
+   message("Episode error: " + error.message);
    return;
   }
 
-  document.getElementById("episodeEntries").innerHTML="";
-
-  message("Successfully saved "+(data ? data.length : rows.length)+" episode(s).");
+  document.getElementById("episodeEntries").innerHTML = "";
+  message("Successfully saved " + (data ? data.length : rows.length) + " episode(s).");
 
  }catch(error){
-  message("Episode error: "+error.message);
+  message("Episode error: " + error.message);
  }finally{
   buttonLoading("saveEpisodesButton",false,"SAVE ALL EPISODES");
  }
@@ -648,103 +564,93 @@ async function saveEpisodes(){
 
 /* REFRESH CONTENT */
 async function refreshData(){
-
- const list=document.getElementById("contentList");
-
- if(list)list.textContent="Loading...";
+ const list = document.getElementById("contentList");
+ if(list) list.textContent = "Loading...";
 
  try{
-
-  const {data,error}=await db
+  const {data,error} = await db
    .from("movies")
    .select("*")
    .order("created_at",{ascending:false});
 
   if(error){
-   message("Loading error: "+error.message);
-   if(list)list.textContent="Could not load content.";
+   message("Loading error: " + error.message);
+   if(list) list.textContent = "Could not load content.";
    return;
   }
 
-  const all=data||[];
+  const all = data || [];
 
   if(list){
-   list.innerHTML=all.map(function(movie){
-
+   list.innerHTML = all.map(function(movie){
     return `
     <div class="item">
-
      <strong>${escapeHtml(movie.title)}</strong><br>
-
      <small class="small">
-      ${escapeHtml(movie.content_type||"movie")}
+      ${escapeHtml(movie.content_type || "movie")}
       ·
-      ${movie.is_published?"Published":"Draft"}
+      ${movie.is_published ? "Published" : "Draft"}
      </small>
-
      <br>
-
      <button onclick="editContent('${escapeHtml(movie.id)}')">Edit</button>
-
      <button class="danger"
       onclick="deleteContent('${escapeHtml(movie.id)}')">Delete</button>
-
     </div>`;
    }).join("") || "No content yet.";
   }
 
-  const series=all.filter(function(movie){
-   return movie.content_type==="series";
+  const series = all.filter(function(movie){
+   return movie.content_type === "series";
   });
 
-  const seasonSelect=document.getElementById("seasonMovie");
-  const previousValue=seasonSelect.value;
+  const seasonSelect = document.getElementById("seasonMovie");
+  const previousValue = seasonSelect.value;
 
-  seasonSelect.innerHTML=
-   '<option value="">Select a series</option>'+
+  seasonSelect.innerHTML =
+   '<option value="">Select a series</option>' +
    series.map(function(item){
     return `<option value="${escapeHtml(item.id)}">${escapeHtml(item.title)}</option>`;
    }).join("");
 
-  if(series.some(function(item){return String(item.id)===previousValue;})){
-   seasonSelect.value=previousValue;
+  if(series.some(function(item){
+   return String(item.id) === previousValue;
+  })){
+   seasonSelect.value = previousValue;
   }
 
   await loadSeasonOptions();
 
  }catch(error){
-  message("Refresh error: "+error.message);
+  message("Refresh error: " + error.message);
  }
 }
 
 /* LOAD SEASONS FOR SELECTED SERIES */
 async function loadSeasonOptions(){
-
- const movie_id=document.getElementById("seasonMovie").value;
- const select=document.getElementById("episodeSeason");
+ const movie_id = document.getElementById("seasonMovie").value;
+ const select = document.getElementById("episodeSeason");
 
  if(!movie_id){
-  select.innerHTML='<option value="">Select a season</option>';
+  select.innerHTML = '<option value="">Select a season</option>';
   return;
  }
 
  try{
-
-  const {data,error}=await db
+  const {data,error} = await db
    .from("seasons")
    .select("*")
    .eq("movie_id",movie_id)
    .order("season_number");
 
   if(error){
-   message("Season loading error: "+error.message);
-   select.innerHTML='<option value="">Could not load seasons</option>';
+   message("Season loading error: " + error.message);
+   select.innerHTML = '<option value="">Could not load seasons</option>';
    return;
   }
 
-  select.innerHTML=
-   '<option value="">Select a season</option>'+
-   (data||[]).map(function(season){
+  select.innerHTML =
+   '<option value="">Select a season</option>' +
+   (data || []).map(function(season){
     return `
      <option value="${escapeHtml(season.id)}">
       Season ${escapeHtml(season.season_number)} — ${escapeHtml(season.title)}
@@ -752,7 +658,7 @@ async function loadSeasonOptions(){
    }).join("");
 
  }catch(error){
-  message("Season loading error: "+error.message);
+  message("Season loading error: " + error.message);
  }
 }
 
@@ -762,35 +668,32 @@ document.getElementById("seasonMovie")
 
 /* EDIT CONTENT */
 async function editContent(id){
-
  message("Loading content...");
 
  try{
-
-  const {data:movie,error}=await db
+  const {data:movie,error} = await db
    .from("movies")
    .select("*")
    .eq("id",id)
    .single();
 
   if(error){
-   message("Edit loading error: "+error.message);
+   message("Edit loading error: " + error.message);
    return;
   }
 
-  const isSeries=movie.content_type==="series";
-  const container=isSeries?"seriesEntries":"movieEntries";
-  const type=isSeries?"series":"movie";
+  const isSeries = movie.content_type === "series";
+  const container = isSeries ? "seriesEntries" : "movieEntries";
+  const type = isSeries ? "series" : "movie";
 
   showTab(type);
+  document.getElementById(container).innerHTML = movieFields(type);
 
-  document.getElementById(container).innerHTML=movieFields(type);
+  const element = document.querySelector("#"+container+" .entry");
 
-  const element=document.querySelector("#"+container+" .entry");
-
-  const setValue=function(key,value){
-   const field=element.querySelector('[data-f="'+key+'"]');
-   if(field)field.value=value??"";
+  const setValue = function(key,value){
+   const field = element.querySelector('[data-f="'+key+'"]');
+   if(field) field.value = value ?? "";
   };
 
   setValue("title",movie.title);
@@ -803,83 +706,121 @@ async function editContent(id){
   setValue("full",movie.download_url);
   setValue("published",String(!!movie.is_published));
 
-  const updateButton=document.createElement("button");
-  updateButton.textContent="UPDATE";
-  updateButton.type="button";
+  const updateButton = document.createElement("button");
+  updateButton.textContent = "UPDATE";
+  updateButton.type = "button";
 
-  updateButton.onclick=async function(){
-
-   const record=readMovieEntries(container,type)[0];
+  updateButton.onclick = async function(){
+   const record = readMovieEntries(container,type)[0];
 
    if(!record.title){
     message("Enter a title.");
     return;
    }
 
-   updateButton.disabled=true;
-   updateButton.textContent="UPDATING...";
+   updateButton.disabled = true;
+   updateButton.textContent = "UPDATING...";
 
    try{
-
-    const {error:updateError}=await db
+    const {error:updateError} = await db
      .from("movies")
      .update(record)
      .eq("id",id);
 
     if(updateError){
-     message("Update failed: "+updateError.message);
+     message("Update failed: " + updateError.message);
      return;
     }
 
     message("Content updated successfully.");
-
-    document.getElementById(container).innerHTML="";
-
+    document.getElementById(container).innerHTML = "";
     await refreshData();
 
    }catch(error){
-    message("Update error: "+error.message);
+    message("Update error: " + error.message);
    }finally{
-    updateButton.disabled=false;
-    updateButton.textContent="UPDATE";
+    updateButton.disabled = false;
+    updateButton.textContent = "UPDATE";
    }
   };
 
   element.appendChild(updateButton);
-
   message("Edit the content and press UPDATE.");
 
  }catch(error){
-  message("Edit error: "+error.message);
+  message("Edit error: " + error.message);
  }
 }
 
 /* DELETE CONTENT */
 async function deleteContent(id){
+ if(!confirm("Delete this content and all its seasons and episodes?")) return;
 
- if(!confirm("Delete this content?"))return;
-
- message("Deleting...");
+ message("Checking related seasons...");
 
  try{
+  /* Find seasons belonging to this movie or series */
+  const {data:seasons,error:seasonError} = await db
+   .from("seasons")
+   .select("id")
+   .eq("movie_id",id);
 
-  const {error}=await db
-   .from("movies")
-   .delete()
-   .eq("id",id);
-
-  if(error){
-   message("Delete failed: "+error.message);
+  if(seasonError){
+   message("Could not check seasons: " + seasonError.message);
    return;
   }
 
-  message("Content deleted successfully.");
+  const seasonIds = (seasons || []).map(function(item){
+   return item.id;
+  });
 
-  await refreshData();
+  /* Delete episodes first */
+  if(seasonIds.length){
+   message("Deleting episodes...");
 
- }catch(error){
-  message("Delete error: "+error.message);
- }
+   const {error:episodeError} = await db
+    .from("episodes")
+    .delete()
+    .in("season_id",seasonIds);
+
+   if(episodeError){
+    message("Episode deletion failed: " + episodeError.message);
+    return;
+   }
+
+   /* Delete seasons second */
+   message("Deleting seasons...");
+
+   const {error:deleteSeasonError} = await db
+    .from("seasons")
+    .delete()
+    .eq("movie_id",id);
+
+   if(deleteSeasonError){
+ message("Season deletion failed: " + deleteSeasonError.message);
+ return;
+}
+}
+
+/* Delete movie or series last */
+message("Deleting movie or series...");
+
+const {error} = await db
+ .from("movies")
+ .delete()
+ .eq("id",id);
+
+if(error){
+ message("Delete failed: " + error.message);
+ return;
+}
+
+message("Content and related seasons/episodes deleted successfully.");
+await refreshData();
+
+}catch(error){
+ message("Delete error: " + error.message);
+}
 }
 
 /* INITIAL FORMS */
@@ -888,10 +829,8 @@ addSeriesEntry();
 
 /* CHECK EXISTING SESSION */
 (async function(){
-
  try{
-
-  const {data,error}=await db.auth.getSession();
+  const {data,error} = await db.auth.getSession();
 
   if(error){
    loginMessage(error.message);
@@ -899,8 +838,7 @@ addSeriesEntry();
   }
 
   if(data.session){
-
-   const {data:admin,error:adminError}=await db
+   const {data:admin,error:adminError} = await db
     .from("admins")
     .select("user_id")
     .eq("user_id",data.session.user.id)
@@ -908,7 +846,7 @@ addSeriesEntry();
 
    if(adminError){
     await db.auth.signOut();
-    loginMessage("Admin check failed: "+adminError.message);
+    loginMessage("Admin check failed: " + adminError.message);
     return;
    }
 
@@ -920,4 +858,10 @@ addSeriesEntry();
   }
 
  }catch(error){
-  loginMessage("Session error
+  loginMessage("Session error: " + error.message);
+ }
+})();
+</script>
+
+</body>
+</html>
